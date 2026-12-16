@@ -577,7 +577,7 @@ public sealed partial class MainForm : Form
         SetStatus(AppStatus.Ready, "Varsayılan Ollama ayarlarına dönüldü.");
     }
 
-    public async Task RunUnreachableServiceTestAsync()
+    public async Task RunUnreachableServiceTestAsync(HttpMessageHandler? overrideHandler = null)
     {
         if (_isBusy)
         {
@@ -592,7 +592,8 @@ public sealed partial class MainForm : Form
         brokenSettings.OllamaBaseUrl = "http://localhost:19999";
         brokenSettings.TimeoutSeconds = 5;
 
-        using var testService = new ChatServisi(brokenSettings);
+        HttpClient? customClient = overrideHandler is not null ? new HttpClient(overrideHandler, disposeHandler: true) : null;
+        using var testService = new ChatServisi(brokenSettings, customClient);
         try
         {
             await testService.SendMessageAsync("Bağlantı testi");

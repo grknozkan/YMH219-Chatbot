@@ -649,7 +649,7 @@ partial class MainForm
         form.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
         form.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
         form.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
-        form.RowStyles.Add(new RowStyle(SizeType.Absolute, 74));
+        form.RowStyles.Add(new RowStyle(SizeType.Absolute, 96));
         form.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
         Label MakeLabel(string text) => new()
