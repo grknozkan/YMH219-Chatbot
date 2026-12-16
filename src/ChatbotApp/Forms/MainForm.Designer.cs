@@ -1,3 +1,4 @@
+#nullable enable
 using ChatbotApp.UI;
 
 namespace ChatbotApp.Forms;
@@ -69,7 +70,6 @@ partial class MainForm
         {
             components?.Dispose();
             _activeRequestCts?.Dispose();
-            _chatServisi.Dispose();
         }
 
         base.Dispose(disposing);
